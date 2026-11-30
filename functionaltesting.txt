@@ -1,0 +1,248 @@
+cd "C:\Users\jatin\OneDrive\Desktop\NIRMANN - Copy\frontend"
+>> npm run dev
+
+
+
+cd "C:\Users\jatin\OneDrive\Desktop\NIRMANN - Copy\backend"
+
+
+
+Now that both ParentDashboard.jsx and TherapistDashboard.jsx have been updated and your production build succeeds, your next step is functional testing.
+
+Follow this testing procedure in order. Don't make further code changes unless a test reveals an actual problem.
+
+# Phase 1 – Start the application
+
+### Step 1. Start the backend
+
+Open VS Code and start your backend using your existing project launcher (`start_nirmaan.bat`).
+
+Check the backend terminal:
+
+- Backend starts without errors.
+- Firebase initializes successfully.
+- API is listening on the configured port.
+- Your Vite proxy target and backend port match (8000, based on the earlier configuration).
+
+### Step 2. Start the frontend
+
+Open another terminal:
+
+```
+cd frontend
+npm run dev
+```
+
+Open the local URL displayed in your terminal, usually:
+
+```
+http://localhost:5173
+```
+
+# Phase 2 – Test Parent Dashboard
+
+Log in using your actual Parent test account.
+
+Test case: PARENT-001
+
+| Test              | Expected result              |
+| ----------------- | ---------------------------- |
+| Parent login      | Login successful             |
+| Parent dashboard  | Dashboard opens              |
+| Parent name       | Correct parent name appears  |
+| Child assignment  | Correct linked child appears |
+| Practice sessions | Correct total appears        |
+| Time practiced    | Data loads correctly         |
+| Average accuracy  | Correct value appears        |
+| Recent activities | Child's activities appear    |
+| Educator notes    | Available notes appear       |
+
+Important: Your current Parent dashboard automatically selects the first linked child. It does not yet provide a child-selection dropdown for parents with multiple children.
+
+### Negative testing
+
+Also test these situations:
+
+| Test                                      | Expected result                            |
+| ----------------------------------------- | ------------------------------------------ |
+| Parent without assigned child             | Clear assignment message                   |
+| Parent with missing report                | Report error message                       |
+| Parent A tries accessing Parent B's child | Access denied                              |
+| Backend temporarily unavailable           | Error displayed instead of endless loading |
+
+# Phase 3 – Test Therapist Dashboard
+
+Log in using your actual Therapist test account.
+
+Test case: THER-001
+
+| Test                  | Expected result                                         |
+| --------------------- | ------------------------------------------------------- |
+| Therapist login       | Login successful                                        |
+| Therapist dashboard   | Dashboard opens                                         |
+| Assigned learners     | Correct assigned learners appear                        |
+| Learner selection     | Selected learner gets highlighted                       |
+| Learner A report      | Correct report appears                                  |
+| Learner B report      | Different learner's report appears                      |
+| Rehabilitation goals  | Correct goals appear                                    |
+| Motor tracing history | Correct history appears                                 |
+| Therapy note          | Text can be entered                                     |
+| Save therapy note     | Success message appears                                 |
+| Report refresh        | Newly saved note appears, if returned by the report API |
+
+### Negative testing
+
+| Test                                  | Expected result         |
+| ------------------------------------- | ----------------------- |
+| Therapist without assigned learners   | Clear message           |
+| Learner report unavailable            | Report error displayed  |
+| Empty goals                           | No crash                |
+| Empty tracing history                 | No crash                |
+| Save empty therapy note               | Save button disabled    |
+| Note save API failure                 | Error message displayed |
+| Therapist accesses unassigned learner | Backend denies access   |
+
+# Phase 4 – Check API requests in Chrome
+
+This is especially important because your original problem involved backend connections.
+
+1. Open the Parent or Therapist dashboard.
+2. Press `F12`.
+3. Select the Network tab.
+4. Select Fetch/XHR.
+5. Refresh the dashboard.
+6. Look for these requests.
+
+API requests to verify
+
+1\. Fetch assigned learners
+
+```
+/api/children?role=parent&user_id=...
+```
+
+Or:
+
+```
+/api/children?role=therapist&user_id=...
+```
+
+Expected: 200 OK
+
+2\. Fetch child report
+
+```
+/api/reports/child/CHILD_ID
+```
+
+Expected: 200 OK
+
+3\. Save therapy assessment
+
+Check the request generated by `submitAssessment()`.
+
+Expected: successful 2xx response
+
+Also inspect the Console tab. Check for red errors.
+
+Common statuses:
+
+| Status | Meaning                                  |
+| ------ | ---------------------------------------- |
+| 200    | Request successful                       |
+| 401    | Authentication problem                   |
+| 403    | Permission/assignment problem            |
+| 404    | Incorrect API endpoint or missing record |
+| 422    | Invalid request data                     |
+| 500    | Backend error                            |
+
+# Phase 5 – Perform final security testing
+
+This is important because Parent and Therapist dashboards contain children's private information.
+
+Use separate test accounts.
+
+- Parent A should see only Parent A's assigned children.
+- Parent B should see only Parent B's assigned children.
+- Therapist A should see only learners assigned to Therapist A.
+- Therapist B should not see Therapist A's learners.
+
+Do not consider the dashboards production-ready until these authorization tests pass.
+
+# Phase 6 – Maintain your QA report
+
+Use this checklist while testing.
+
+Dashboard QA checklist
+
+# 0/19
+
+Parent dashboard
+
+Parent login successful
+
+Correct child linked
+
+Practice sessions loaded
+
+Progress report loaded
+
+Educator notes loaded
+
+Unassigned parent handled correctly
+
+Cross-parent access denied
+
+Therapist dashboard
+
+Therapist login successful
+
+Assigned learners loaded
+
+Learner switching works
+
+Reports match selected learners
+
+Goals and tracing history loaded
+
+Therapy note saved successfully
+
+Saved note appears after refresh
+
+Unassigned learner access denied
+
+Technical checks
+
+No frontend console errors
+
+No failed unexpected API requests
+
+No backend server errors
+
+Production build successful
+
+Mark an item only after actually testing it.
+
+Reset
+
+## When can you consider the dashboard fixes complete?
+
+
+
+Build passed
+
+&#x20;Your Vite production build has already succeeded.
+
+
+
+The remaining milestones are:
+
+1. Parent dashboard functional testing.
+2. Therapist dashboard functional testing.
+3. API verification.
+4. Role-based security testing.
+5. Note-saving and data-persistence testing.
+
+My recommendation: Start with Parent login, complete all Parent test cases, and then move to Therapist login. Don't test both simultaneously because it can make debugging confusing.
+
+Once you finish, share your Network tab screenshots and any failed test cases. We can identify the remaining issues without unnecessarily changing working code.

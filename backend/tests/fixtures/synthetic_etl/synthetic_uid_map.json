@@ -1,0 +1,9 @@
+{
+  "__README__": "Synthetic test mapping for Phase 2B.8.1B.2 verification only.",
+  "syn_fb_uid_admin_01": "syn_admin_01",
+  "syn_fb_uid_child_01": "syn_child_01",
+  "syn_fb_uid_child_02": "syn_child_02",
+  "syn_fb_uid_parent_01": "syn_parent_01",
+  "syn_fb_uid_teacher_01": "syn_teacher_01",
+  "syn_fb_uid_therapist_01": "syn_therapist_01"
+}

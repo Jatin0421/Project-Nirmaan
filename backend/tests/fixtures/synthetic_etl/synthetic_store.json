@@ -1,0 +1,733 @@
+{
+  "activity_sessions": {
+    "sess_syn_01": {
+      "accuracy": 0.8,
+      "activity_id": "lit_phonics",
+      "activity_metrics": {
+        "avg_response_time": 3.6
+      },
+      "assignment_id": "asgn_syn_01",
+      "child_id": "syn_child_01",
+      "completed_at": 1770002580.0,
+      "completion_percentage": 100.0,
+      "created_at": 1770002400.0,
+      "duration_seconds": 180.0,
+      "elapsed_seconds": 180.0,
+      "error_patterns": [
+        "b_d_confusion"
+      ],
+      "idempotency_key": "idemp_sess_syn_01",
+      "interruption_reason": null,
+      "items_attempted": 5,
+      "items_correct": 4,
+      "items_incorrect": 1,
+      "last_activity_at": 1770002580.0,
+      "last_heartbeat_at": 1770002575.0,
+      "level": "Level 1",
+      "max_score": 100.0,
+      "retry_count": 0,
+      "score": 80.0,
+      "session_id": "sess_syn_01",
+      "started_at": 1770002400.0,
+      "status": "COMPLETED",
+      "steps_completed": 5,
+      "steps_total": 5,
+      "sub_level": "A",
+      "updated_at": 1770002580.0
+    },
+    "sess_syn_02": {
+      "accuracy": 0.67,
+      "activity_id": "math_counting",
+      "activity_metrics": {},
+      "assignment_id": "asgn_syn_03",
+      "child_id": "syn_child_02",
+      "completed_at": null,
+      "completion_percentage": 60.0,
+      "created_at": 1770002600.0,
+      "duration_seconds": 90.0,
+      "elapsed_seconds": 90.0,
+      "error_patterns": [],
+      "idempotency_key": "idemp_sess_syn_02",
+      "interruption_reason": null,
+      "items_attempted": 3,
+      "items_correct": 2,
+      "items_incorrect": 1,
+      "last_activity_at": 1770002690.0,
+      "last_heartbeat_at": 1770002685.0,
+      "level": "Level 1",
+      "max_score": 100.0,
+      "retry_count": 1,
+      "score": 50.0,
+      "session_id": "sess_syn_02",
+      "started_at": 1770002600.0,
+      "status": "IN_PROGRESS",
+      "steps_completed": 3,
+      "steps_total": 5,
+      "sub_level": "A",
+      "updated_at": 1770002690.0
+    },
+    "sess_syn_03": {
+      "accuracy": 0.5,
+      "activity_id": "vm_fish_tap",
+      "activity_metrics": {},
+      "assignment_id": "asgn_syn_04",
+      "child_id": "syn_child_03",
+      "completed_at": null,
+      "completion_percentage": 50.0,
+      "created_at": 1770002700.0,
+      "duration_seconds": 65.0,
+      "elapsed_seconds": 65.0,
+      "error_patterns": [
+        "target_overshoot"
+      ],
+      "idempotency_key": "idemp_sess_syn_03",
+      "interruption_reason": "Paused for routine sensory regulation break.",
+      "items_attempted": 2,
+      "items_correct": 1,
+      "items_incorrect": 1,
+      "last_activity_at": 1770002765.0,
+      "last_heartbeat_at": 1770002760.0,
+      "level": "Level 1",
+      "max_score": 100.0,
+      "retry_count": 0,
+      "score": 30.0,
+      "session_id": "sess_syn_03",
+      "started_at": 1770002700.0,
+      "status": "INTERRUPTED",
+      "steps_completed": 2,
+      "steps_total": 4,
+      "sub_level": "A",
+      "updated_at": 1770002765.0
+    },
+    "sess_syn_04": {
+      "accuracy": 0.0,
+      "activity_id": "mem_cards",
+      "activity_metrics": {},
+      "assignment_id": null,
+      "child_id": "syn_child_01",
+      "completed_at": null,
+      "completion_percentage": 25.0,
+      "created_at": 1770002800.0,
+      "duration_seconds": 30.0,
+      "elapsed_seconds": 30.0,
+      "error_patterns": [],
+      "idempotency_key": "idemp_sess_syn_04",
+      "interruption_reason": "Child navigated to different menu item.",
+      "items_attempted": 1,
+      "items_correct": 0,
+      "items_incorrect": 1,
+      "last_activity_at": 1770002830.0,
+      "last_heartbeat_at": 1770002825.0,
+      "level": "Level 1",
+      "max_score": 100.0,
+      "retry_count": 0,
+      "score": 0.0,
+      "session_id": "sess_syn_04",
+      "started_at": 1770002800.0,
+      "status": "ABANDONED",
+      "steps_completed": 1,
+      "steps_total": 4,
+      "sub_level": "A",
+      "updated_at": 1770002830.0
+    }
+  },
+  "assessments": [
+    {
+      "assessment_id": "asmt_syn_01",
+      "attempt_id": "att_syn_02",
+      "behavioral_observations": "Good pencil grip posture and sustained attention throughout the activity.",
+      "child_id": "syn_child_01",
+      "engagement_focus_score": 4,
+      "evaluator_id": "syn_therapist_01",
+      "evaluator_role": "therapist",
+      "intervention_notes": "Recommend continuing horizontal and curved line tracing exercises.",
+      "letter_formation_score": 4,
+      "readability_clarity_score": 5,
+      "skill": "MOTOR_CONTROL",
+      "spacing_alignment_score": 4,
+      "timestamp": 1770002650.0
+    },
+    {
+      "assessment_id": "asmt_syn_02",
+      "attempt_id": "att_syn_03",
+      "behavioral_observations": "Actively participates when visual feedback sounds are enabled.",
+      "child_id": "syn_child_02",
+      "engagement_focus_score": 4,
+      "evaluator_id": "syn_teacher_01",
+      "evaluator_role": "teacher",
+      "intervention_notes": "Reinforce 1-to-1 correspondence with tactile counting tokens.",
+      "letter_formation_score": 3,
+      "readability_clarity_score": 4,
+      "skill": "MATHEMATICS",
+      "spacing_alignment_score": 3,
+      "timestamp": 1770002750.0
+    }
+  ],
+  "assignment_history": [
+    {
+      "activity_id": "lit_phonics",
+      "actor_role": "teacher",
+      "actor_user_id": "syn_teacher_01",
+      "assignment_id": "asgn_syn_01",
+      "child_id": "syn_child_01",
+      "event_type": "CREATED",
+      "history_id": "hist_syn_01",
+      "new_level": "Level 1",
+      "new_status": "ACTIVE",
+      "new_sub_level": "A",
+      "previous_level": null,
+      "previous_status": null,
+      "previous_sub_level": null,
+      "source_recommendation_id": null,
+      "timestamp": 1770002000.0
+    },
+    {
+      "activity_id": "lit_phonics",
+      "actor_role": "teacher",
+      "actor_user_id": "syn_teacher_01",
+      "assignment_id": "asgn_syn_01",
+      "child_id": "syn_child_01",
+      "event_type": "RECOMMENDATION_SYNCED",
+      "history_id": "hist_syn_02",
+      "new_level": "Level 1",
+      "new_status": "ACTIVE",
+      "new_sub_level": "B",
+      "previous_level": "Level 1",
+      "previous_status": "ACTIVE",
+      "previous_sub_level": "A",
+      "source_recommendation_id": "rec_syn_01",
+      "timestamp": 1770003000.0
+    },
+    {
+      "activity_id": "math_counting",
+      "actor_role": "teacher",
+      "actor_user_id": "syn_teacher_01",
+      "assignment_id": "asgn_syn_03",
+      "child_id": "syn_child_02",
+      "event_type": "CREATED",
+      "history_id": "hist_syn_03",
+      "new_level": "Level 1",
+      "new_status": "ACTIVE",
+      "new_sub_level": "A",
+      "previous_level": null,
+      "previous_status": null,
+      "previous_sub_level": null,
+      "source_recommendation_id": null,
+      "timestamp": 1770002200.0
+    }
+  ],
+  "attempts": [
+    {
+      "accuracy": 0.9,
+      "activity_id": "lit_phonics",
+      "attempt_id": "att_syn_01",
+      "attempts_count": 1,
+      "child_id": "syn_child_01",
+      "error_patterns": [
+        "b_d_confusion"
+      ],
+      "level": "Level 1",
+      "notes": "Quick recognition of initial vowels.",
+      "skill": "PHONICS_RECOGNITION",
+      "sub_level": "A",
+      "time_spent_seconds": 45.0,
+      "timestamp": 1770002500.0
+    },
+    {
+      "accuracy": 0.85,
+      "activity_id": "motor_trace",
+      "attempt_id": "att_syn_02",
+      "attempts_count": 2,
+      "child_id": "syn_child_01",
+      "deviation_score": 1.25,
+      "error_patterns": [],
+      "level": "Level 1",
+      "notes": "Smooth stroke continuation on curves.",
+      "path_accuracy": 0.88,
+      "path_points": [
+        [
+          10,
+          15
+        ],
+        [
+          20,
+          25
+        ],
+        [
+          30,
+          35
+        ]
+      ],
+      "skill": "SHAPE_TRACING",
+      "sub_level": "A",
+      "time_spent_seconds": 60.0,
+      "timestamp": 1770002600.0
+    },
+    {
+      "accuracy": 0.75,
+      "activity_id": "math_counting",
+      "attempt_id": "att_syn_03",
+      "attempts_count": 2,
+      "child_id": "syn_child_02",
+      "error_patterns": [
+        "count_skip_4"
+      ],
+      "level": "Level 1",
+      "notes": "Completed count from 1 to 5 with audio prompts.",
+      "skill": "NUMBER_RECOGNITION",
+      "sub_level": "A",
+      "time_spent_seconds": 55.0,
+      "timestamp": 1770002700.0
+    },
+    {
+      "accuracy": 0.6,
+      "activity_id": "vm_fish_tap",
+      "attempt_id": "att_syn_04",
+      "attempts_count": 1,
+      "child_id": "syn_child_03",
+      "error_patterns": [
+        "target_overshoot"
+      ],
+      "level": "Level 1",
+      "notes": "Supportive visual tracking exercise completed.",
+      "skill": "VISUAL_TRACKING",
+      "sub_level": "A",
+      "time_spent_seconds": 65.0,
+      "timestamp": 1770002750.0
+    }
+  ],
+  "audit_logs": [
+    {
+      "action": "LEARNER_ENROLLED",
+      "actor_role": "admin",
+      "actor_user_id": "syn_admin_01",
+      "assignment_changes": null,
+      "audit_id": "log_syn_01",
+      "changed_fields": [
+        "child_id",
+        "name",
+        "support_context"
+      ],
+      "reason": "Initial synthetic enrollment for ETL validation.",
+      "target_id": "syn_child_01",
+      "target_type": "CHILD",
+      "timestamp": 1770001000.0
+    },
+    {
+      "action": "ASSIGNMENT_CREATED",
+      "actor_role": "teacher",
+      "actor_user_id": "syn_teacher_01",
+      "assignment_changes": {
+        "activity_id": "lit_phonics",
+        "level": "Level 1",
+        "sub_level": "A"
+      },
+      "audit_id": "log_syn_02",
+      "changed_fields": [
+        "activity_id",
+        "level",
+        "sub_level"
+      ],
+      "reason": "Assigned phonics foundational practice.",
+      "target_id": "asgn_syn_01",
+      "target_type": "ASSIGNMENT",
+      "timestamp": 1770002000.0
+    },
+    {
+      "action": "RECOMMENDATION_APPROVED",
+      "actor_role": "teacher",
+      "actor_user_id": "syn_teacher_01",
+      "assignment_changes": null,
+      "audit_id": "log_syn_03",
+      "changed_fields": [
+        "status",
+        "reviewed_by",
+        "reviewed_at"
+      ],
+      "reason": "High accuracy demonstrated in phonics session.",
+      "target_id": "rec_syn_01",
+      "target_type": "RECOMMENDATION",
+      "timestamp": 1770002950.0
+    }
+  ],
+  "baseline_assessments": [
+    {
+      "assessment_id": "base_syn_01",
+      "child_id": "syn_child_01",
+      "difficulties": [
+        "Letter-sound linkage"
+      ],
+      "evaluator_id": "syn_teacher_01",
+      "evaluator_role": "teacher",
+      "literacy_score": 3,
+      "math_score": 4,
+      "motor_score": 4,
+      "observations": "Initial baseline shows age-appropriate motor skills with emerging phonics.",
+      "recommendation_ids": [
+        "rec_syn_01"
+      ],
+      "status": "success",
+      "strengths": [
+        "Strong memory",
+        "Focus on visual puzzles"
+      ],
+      "timestamp": 1770001800.0,
+      "visual_motor_score": 4
+    },
+    {
+      "assessment_id": "base_syn_02",
+      "child_id": "syn_child_02",
+      "difficulties": [
+        "Fine-motor pinch"
+      ],
+      "evaluator_id": "syn_teacher_01",
+      "evaluator_role": "teacher",
+      "literacy_score": 3,
+      "math_score": 3,
+      "motor_score": 3,
+      "observations": "Comprehensive baseline established for special education tracking.",
+      "recommendation_ids": [
+        "rec_syn_02"
+      ],
+      "status": "success",
+      "strengths": [
+        "Enthusiastic engagement",
+        "Auditory rhythm"
+      ],
+      "timestamp": 1770001850.0,
+      "visual_motor_score": 3
+    }
+  ],
+  "children": {
+    "syn_child_01": {
+      "active_assignments": [
+        {
+          "activity_id": "lit_phonics",
+          "assigned_by": "syn_teacher_01",
+          "assigned_by_role": "teacher",
+          "assignment_id": "asgn_syn_01",
+          "created_at": 1770002000.0,
+          "due_date": "2026-12-15",
+          "goal_id": "g_syn_01",
+          "level": "Level 1",
+          "source": "LEGACY",
+          "status": "ACTIVE",
+          "sub_level": "A",
+          "updated_at": 1770002000.0
+        },
+        {
+          "activity_id": "motor_trace",
+          "assigned_by": "syn_therapist_01",
+          "assigned_by_role": "therapist",
+          "assignment_id": "asgn_syn_02",
+          "created_at": 1770002100.0,
+          "due_date": "2026-11-30",
+          "goal_id": "g_syn_02",
+          "level": "Level 1",
+          "source": "LEGACY",
+          "status": "ACTIVE",
+          "sub_level": "A",
+          "updated_at": 1770002100.0
+        }
+      ],
+      "age": 7,
+      "auth_provisioning_state": "ACTIVE",
+      "auth_suspended": false,
+      "baseline_status": "COMPLETED",
+      "child_id": "syn_child_01",
+      "created_at": 1770001000.0,
+      "created_by": "syn_admin_01",
+      "difficulties": [
+        "Phonetic decoding",
+        "Sustained attention"
+      ],
+      "dob": "2019-04-12",
+      "goals": [
+        {
+          "category": "literacy",
+          "goal_id": "g_syn_01",
+          "status": "IN_PROGRESS",
+          "target_date": "2026-12-31",
+          "title": "Master Basic Letter Recognition"
+        },
+        {
+          "category": "motor_control",
+          "goal_id": "g_syn_02",
+          "status": "IN_PROGRESS",
+          "target_date": "2026-11-30",
+          "title": "Complete 5 Tracing Patterns Independently"
+        }
+      ],
+      "guardian_contact": "syn.guardian.delta@example.invalid",
+      "guardian_notification_email": "syn.guardian.delta@example.invalid",
+      "initial_observations": "Responds well to positive reinforcement and visual cues.",
+      "interests": [
+        "Animals",
+        "Drawing"
+      ],
+      "is_active": true,
+      "learner_login_email": "syn.child.01@example.invalid",
+      "name": "Synthetic Learner Alpha",
+      "parent_id": "syn_parent_01",
+      "strengths": [
+        "Strong visual memory",
+        "Enthusiastic participant"
+      ],
+      "support_context": [
+        "Dyslexia",
+        "ADHD"
+      ],
+      "teacher_id": "syn_teacher_01",
+      "therapist_id": "syn_therapist_01",
+      "updated_at": 1770001500.0,
+      "updated_by": "syn_teacher_01"
+    },
+    "syn_child_02": {
+      "active_assignments": [
+        {
+          "activity_id": "math_counting",
+          "assigned_by": "syn_teacher_01",
+          "assigned_by_role": "teacher",
+          "assignment_id": "asgn_syn_03",
+          "created_at": 1770002200.0,
+          "due_date": "2026-12-20",
+          "goal_id": "g_syn_03",
+          "level": "Level 1",
+          "source": "LEGACY",
+          "status": "ACTIVE",
+          "sub_level": "A",
+          "updated_at": 1770002200.0
+        }
+      ],
+      "age": 8,
+      "auth_provisioning_state": "ACTIVE",
+      "auth_suspended": false,
+      "baseline_status": "COMPLETED",
+      "child_id": "syn_child_02",
+      "created_at": 1770001100.0,
+      "created_by": "syn_admin_01",
+      "difficulties": [
+        "Fine-motor precision",
+        "Number concepts"
+      ],
+      "dob": "2018-09-18",
+      "goals": [
+        {
+          "category": "mathematics",
+          "goal_id": "g_syn_03",
+          "status": "IN_PROGRESS",
+          "target_date": "2026-12-31",
+          "title": "Recognize Numbers 1 Through 10"
+        }
+      ],
+      "guardian_contact": "syn.guardian.delta@example.invalid",
+      "guardian_notification_email": "syn.guardian.delta@example.invalid",
+      "initial_observations": "Learns effectively through structured repetition and auditory cues.",
+      "interests": [
+        "Music",
+        "Vehicles"
+      ],
+      "is_active": true,
+      "learner_login_email": "syn.child.02@example.invalid",
+      "name": "Synthetic Learner Beta",
+      "parent_id": "syn_parent_01",
+      "strengths": [
+        "Musical rhythm",
+        "Friendly social demeanor"
+      ],
+      "support_context": [
+        "Down Syndrome"
+      ],
+      "teacher_id": "syn_teacher_01",
+      "therapist_id": "syn_therapist_01",
+      "updated_at": 1770001600.0,
+      "updated_by": "syn_teacher_01"
+    },
+    "syn_child_03": {
+      "active_assignments": [
+        {
+          "activity_id": "vm_fish_tap",
+          "assigned_by": "syn_teacher_01",
+          "assigned_by_role": "teacher",
+          "assignment_id": "asgn_syn_04",
+          "created_at": 1770002300.0,
+          "due_date": "2026-12-31",
+          "goal_id": "g_syn_04",
+          "level": "Level 1",
+          "source": "LEGACY",
+          "status": "ACTIVE",
+          "sub_level": "A",
+          "updated_at": 1770002300.0
+        }
+      ],
+      "age": 6,
+      "auth_provisioning_state": "NOT_PROVISIONED",
+      "auth_suspended": false,
+      "baseline_status": "PENDING",
+      "child_id": "syn_child_03",
+      "created_at": 1770001200.0,
+      "created_by": "syn_admin_01",
+      "difficulties": [
+        "Visual tracking speed",
+        "Verbal communication"
+      ],
+      "dob": "2020-02-01",
+      "goals": [
+        {
+          "category": "visual_motor",
+          "goal_id": "g_syn_04",
+          "status": "IN_PROGRESS",
+          "target_date": "2026-12-31",
+          "title": "Track Moving Visual Targets for 60 Seconds"
+        }
+      ],
+      "guardian_contact": null,
+      "guardian_notification_email": null,
+      "initial_observations": "Responds well to calm, high-contrast visual tracking tasks.",
+      "interests": [
+        "Aquatic animals",
+        "Puzzles"
+      ],
+      "is_active": true,
+      "learner_login_email": null,
+      "name": "Synthetic Learner Gamma",
+      "parent_id": null,
+      "strengths": [
+        "Pattern recognition",
+        "Independent focus"
+      ],
+      "support_context": [
+        "Autism Spectrum Disorder",
+        "Amblyopia / Visual-Motor"
+      ],
+      "teacher_id": "syn_teacher_01",
+      "therapist_id": null,
+      "updated_at": null,
+      "updated_by": null
+    }
+  },
+  "provisioning_ops": {
+    "op_syn_01": {
+      "actor_user_id": "syn_admin_01",
+      "attempt_count": 1,
+      "child_id": "syn_child_01",
+      "created_at": 1770001050.0,
+      "firebase_uid": "syn_fb_uid_child_01",
+      "idempotency_key": "idemp_op_syn_01",
+      "last_completed_step": "ACTIVATED",
+      "last_error_code": null,
+      "learner_login_email": "syn.child.01@example.invalid",
+      "operation_id": "op_syn_01",
+      "state": "ACTIVE",
+      "sync_pending_reason": null,
+      "updated_at": 1770001080.0
+    },
+    "op_syn_02": {
+      "actor_user_id": "syn_admin_01",
+      "attempt_count": 1,
+      "child_id": "syn_child_02",
+      "created_at": 1770001150.0,
+      "firebase_uid": "syn_fb_uid_child_02",
+      "idempotency_key": "idemp_op_syn_02",
+      "last_completed_step": "ACTIVATED",
+      "last_error_code": null,
+      "learner_login_email": "syn.child.02@example.invalid",
+      "operation_id": "op_syn_02",
+      "state": "ACTIVE",
+      "sync_pending_reason": null,
+      "updated_at": 1770001180.0
+    }
+  },
+  "recommendations": [
+    {
+      "activity_id": "lit_phonics",
+      "child_id": "syn_child_01",
+      "created_at": 1770002800.0,
+      "current_level": "Level 1",
+      "current_sub_level": "A",
+      "metrics_summary": {
+        "recent_accuracy": 0.9,
+        "sessions_count": 3
+      },
+      "reason": "Accuracy exceeded 85% threshold across 3 consecutive practice sessions.",
+      "recommendation_id": "rec_syn_01",
+      "recommended_action": "ADVANCE_LEVEL",
+      "reviewed_at": 1770002950.0,
+      "reviewed_by": "syn_teacher_01",
+      "skill": "PHONICS_RECOGNITION",
+      "status": "APPROVED",
+      "target_level": "Level 1",
+      "target_sub_level": "B"
+    },
+    {
+      "activity_id": "math_counting",
+      "child_id": "syn_child_02",
+      "created_at": 1770002850.0,
+      "current_level": "Level 1",
+      "current_sub_level": "A",
+      "metrics_summary": {
+        "recent_accuracy": 0.75,
+        "sessions_count": 2
+      },
+      "reason": "Stable performance; reinforce number matching up to 5.",
+      "recommendation_id": "rec_syn_02",
+      "recommended_action": "MAINTAIN_LEVEL",
+      "reviewed_at": null,
+      "reviewed_by": null,
+      "skill": "NUMBER_RECOGNITION",
+      "status": "PENDING_REVIEW",
+      "target_level": "Level 1",
+      "target_sub_level": "A"
+    },
+    {
+      "activity_id": "vm_fish_tap",
+      "child_id": "syn_child_03",
+      "created_at": 1770002900.0,
+      "current_level": "Level 1",
+      "current_sub_level": "A",
+      "metrics_summary": {
+        "recent_accuracy": 0.6,
+        "time_spent_seconds": 65.0
+      },
+      "reason": "Target speed reduced to provide supportive visual tracking practice.",
+      "recommendation_id": "rec_syn_03",
+      "recommended_action": "BRANCH_SUBLEVEL_EASIER",
+      "reviewed_at": 1770003100.0,
+      "reviewed_by": "syn_teacher_01",
+      "skill": "VISUAL_TRACKING",
+      "status": "MODIFIED",
+      "target_level": "Level 1",
+      "target_sub_level": "A"
+    }
+  ],
+  "registered_users": {
+    "syn_admin_01": {
+      "created_at": 1770000000.0,
+      "email": "syn.admin.alpha@example.invalid",
+      "full_name": "Synthetic Administrator Alpha",
+      "role": "admin",
+      "user_id": "syn_admin_01"
+    },
+    "syn_parent_01": {
+      "created_at": 1770000300.0,
+      "email": "syn.guardian.delta@example.invalid",
+      "full_name": "Synthetic Guardian Delta",
+      "role": "parent",
+      "user_id": "syn_parent_01"
+    },
+    "syn_teacher_01": {
+      "created_at": 1770000100.0,
+      "email": "syn.educator.beta@example.invalid",
+      "full_name": "Synthetic Educator Beta",
+      "role": "teacher",
+      "user_id": "syn_teacher_01"
+    },
+    "syn_therapist_01": {
+      "created_at": 1770000200.0,
+      "email": "syn.therapist.gamma@example.invalid",
+      "full_name": "Synthetic Therapist Gamma",
+      "role": "therapist",
+      "user_id": "syn_therapist_01"
+    }
+  }
+}

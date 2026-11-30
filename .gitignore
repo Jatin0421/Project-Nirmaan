@@ -1,0 +1,73 @@
+
+# ==========================================
+# PROJECT NIRMAAN — GITIGNORE
+# ==========================================
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+*.env
+
+# Firebase Admin credentials
+service-account.json
+service-account*.json
+firebase-service-account.json
+*-service-account.json
+firebase-adminsdk-*.json
+
+# Firebase local files
+.firebase/
+firebase-debug.log
+firestore-debug.log
+
+# Firebase user mappings and private application data
+/backend/app/data/firebase_uid_map*.json
+/backend/app/data/nirmaan_store.json*
+/backend/app/data/synthetic_staging*.json
+
+# Python environments and cache
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.egg-info/
+
+# Node dependencies
+node_modules/
+
+# Generated builds
+/frontend/dist/
+/backend/dist/
+build/
+
+# Database backups
+backups/
+*.dump
+*.backup
+*.bak
+*.sqlite
+*.sqlite3
+*.db
+
+# Logs and temporary files
+*.log
+test_out.txt
+test_spec.txt
+tempCodeRunnerFile.py
+
+# Personal editor configuration
+.vscode/
+.idea/
+
+# Operating system
+.DS_Store
+Thumbs.db
+
+# Old repository metadata
+.git/
+
+# Project-specific provisioning scripts
+/backend/setup_aarav_only.py
+/backend/setup_firebase_users.py

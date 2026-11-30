@@ -1,0 +1,184 @@
+// ============================================================
+// Nirmaan — Firestore Security Rules
+// ============================================================
+// These rules enforce role-based access control for all
+// Nirmaan data stored in Cloud Firestore.
+//
+// Role is enforced via Firebase Authentication custom claims.
+// The claim `request.auth.token.role` is set server-side by
+// the Firebase Admin SDK and cannot be forged by clients.
+//
+// CRITICAL: Never use `allow read, write: if true;`
+// All rules below enforce authentication and authorization.
+// ============================================================
+
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ── Helper Functions ──────────────────────────────────────────────────
+
+    // Is the request from an authenticated user?
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    // Get the caller's role from custom claims
+    function callerRole() {
+      return request.auth.token.get('role', null);
+    }
+
+    // Is the caller an admin?
+    function isAdmin() {
+      return isAuthenticated() && callerRole() == 'admin';
+    }
+
+    // Is the caller a teacher?
+    function isTeacher() {
+      return isAuthenticated() && callerRole() == 'teacher';
+    }
+
+    // Is the caller a therapist?
+    function isTherapist() {
+      return isAuthenticated() && callerRole() == 'therapist';
+    }
+
+    // Is the caller a parent?
+    function isParent() {
+      return isAuthenticated() && callerRole() == 'parent';
+    }
+
+    // Is the caller a child?
+    function isChild() {
+      return isAuthenticated() && callerRole() == 'child';
+    }
+
+    // Is the caller a professional (teacher, therapist, or admin)?
+    function isProfessional() {
+      return isAuthenticated() && (isTeacher() || isTherapist() || isAdmin());
+    }
+
+    function childIsActive(data) {
+      return data.get('is_active', true) == true;
+    }
+
+    function childAuthNotSuspended(data) {
+      return data.get('auth_suspended', false) == false;
+    }
+
+    function isOwnChildDoc(data) {
+      return isChild()
+        && request.auth.uid == data.get('firebase_uid', '')
+        && childIsActive(data)
+        && childAuthNotSuspended(data);
+    }
+
+    function isLinkedParentDoc(data) {
+      return isParent()
+        && request.auth.uid == data.get('parent_firebase_uid', '')
+        && childIsActive(data);
+    }
+
+    function isAssignedStaffDoc(data) {
+      return childIsActive(data)
+        && (
+          (isTeacher() && request.auth.uid == data.get('teacher_firebase_uid', ''))
+          || (isTherapist() && request.auth.uid == data.get('therapist_firebase_uid', ''))
+        );
+    }
+
+    function canReadChildDoc(data) {
+      return isAdmin()
+        || isAssignedStaffDoc(data)
+        || isLinkedParentDoc(data)
+        || isOwnChildDoc(data);
+    }
+
+    // ── User Profiles ─────────────────────────────────────────────────────
+    // Path: users/{uid}
+    // Each user can read their own profile.
+    // Admins can read all profiles and set roles.
+    // Roles and identity linkage fields must never be writable by clients.
+    match /users/{uid} {
+      // Any authenticated user can read their own profile
+      allow read: if isAuthenticated() && request.auth.uid == uid;
+
+      // Admins can read any user profile
+      allow read: if isAdmin();
+
+      // --- Phase 1 Registration ---
+      // An authenticated user may create their own pending registration profile.
+      // They may NOT set role, approvedRole, nirmaanUserId, or privileged metadata.
+      allow create: if isAuthenticated()
+        && request.auth.uid == uid
+        && !request.resource.data.keys().hasAny([
+            'role', 'approvedRole', 'nirmaanUserId',
+            'approvedBy', 'provisionedBy', 'rejectedBy'
+          ])
+        && request.resource.data.get('accountStatus', 'pending') == 'pending';
+
+      // Admin can create any profile (including approved ones)
+      allow create: if isAdmin();
+
+      // Users can update only non-privileged fields on their own document
+      allow update: if isAuthenticated()
+        && request.auth.uid == uid
+        && !request.resource.data.diff(resource.data).affectedKeys().hasAny([
+            'role', 'approvedRole', 'accountStatus',
+            'nirmaanUserId', 'approvedBy', 'provisionedBy', 'rejectedBy'
+          ]);
+
+      // Admins can update any field (including approval)
+      allow update: if isAdmin();
+
+      // Only admins can delete user profiles
+      allow delete: if isAdmin();
+    }
+
+    // ── Child Profiles ────────────────────────────────────────────────────
+    // Path: children/{childId}
+    // Phase 3: Non-admin client reads strictly scoped by linked UID + active/non-suspended state.
+    // Client writes are Admin-only; staff/child mutations go through authorized FastAPI APIs.
+    match /children/{childId} {
+      allow read: if canReadChildDoc(resource.data);
+      allow create, update, delete: if isAdmin();
+
+      // ── Activity Attempts ───────────────────────────────────────────────
+      // Path: children/{childId}/attempts/{attemptId}
+      match /attempts/{attemptId} {
+        allow read: if canReadChildDoc(
+          get(/databases/$(database)/documents/children/$(childId)).data
+        );
+        allow create, update, delete: if isAdmin();
+      }
+
+      // ── Progress Summaries ──────────────────────────────────────────────
+      // Path: children/{childId}/progress/{skill}
+      match /progress/{skill} {
+        allow read: if canReadChildDoc(
+          get(/databases/$(database)/documents/children/$(childId)).data
+        );
+        allow write: if isAdmin();
+      }
+
+      // ── Assignments ─────────────────────────────────────────────────────
+      // Path: children/{childId}/assignments/{assignmentId}
+      match /assignments/{assignmentId} {
+        allow read: if canReadChildDoc(
+          get(/databases/$(database)/documents/children/$(childId)).data
+        );
+        allow create, update, delete: if isAdmin();
+      }
+
+      // ── Recommendations ─────────────────────────────────────────────────
+      // Path: children/{childId}/recommendations/{recId}
+      match /recommendations/{recId} {
+        allow read: if canReadChildDoc(
+          get(/databases/$(database)/documents/children/$(childId)).data
+        );
+        allow write: if isAdmin();
+      }
+    }
+
+  }
+}

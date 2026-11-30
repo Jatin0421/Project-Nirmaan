@@ -1,0 +1,343 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+@import "tailwindcss";
+
+/* ── Design Tokens ──────────────────────────────────────────────────────── */
+@layer base {
+  :root {
+    --primary: #2563EB;
+    --primary-hover: #1D4ED8;
+    --success: #059669;
+    --warning: #D97706;
+    --danger: #DC2626;
+    --bg-page: #F8FAFC;
+    --text-main: #0F172A;
+    --text-muted: #475569;
+    --card-bg: #FFFFFF;
+    --border-color: #E2E8F0;
+  }
+
+  body {
+    background-color: var(--bg-page);
+    color: var(--text-main);
+    font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    margin: 0;
+    padding: 0;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    touch-action: manipulation;
+  }
+
+  /* High contrast mode class */
+  .high-contrast {
+    --bg-page: #000000;
+    --text-main: #FFFFFF;
+    --text-muted: #E2E8F0;
+    --card-bg: #121212;
+    --border-color: #FFFFFF;
+    --primary: #60A5FA;
+    --success: #34D399;
+    --warning: #FBBF24;
+  }
+
+  .high-contrast body {
+    background-color: #000000 !important;
+    color: #FFFFFF !important;
+  }
+
+  /* Accessibility focus rings */
+  *:focus-visible {
+    outline: 3px solid #2563EB !important;
+    outline-offset: 3px !important;
+  }
+}
+
+/* ── Touch Targets ─────────────────────────────────────────────────────── */
+.touch-target-child {
+  min-height: 56px;
+  min-width: 56px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ── Dyslexia Reading Helper ───────────────────────────────────────────── */
+.readable-text {
+  letter-spacing: 0.04em;
+  line-height: 1.65;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   NIRMAAN ANIMATIONS
+   Playful, smooth, bouncy — enhances interaction without distracting.
+   All animations respect prefers-reduced-motion.
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+/* ── Keyframe Definitions ──────────────────────────────────────────────── */
+
+/* Fade + slide up entrance */
+@keyframes nirmaanFadeSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Gentle spring-bounce entrance (for logo, hero elements) */
+@keyframes nirmaanLogoBounce {
+  0%   { transform: scale(0.6) rotate(-8deg); opacity: 0; }
+  60%  { transform: scale(1.12) rotate(3deg); opacity: 1; }
+  80%  { transform: scale(0.96) rotate(-1deg); }
+  100% { transform: scale(1) rotate(0deg); opacity: 1; }
+}
+
+/* Card entrance with subtle pop */
+@keyframes nirmaanCardEntrance {
+  from {
+    opacity: 0;
+    transform: translateY(24px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Field entrance — staggered slide-in */
+@keyframes nirmaanFieldEntrance {
+  from {
+    opacity: 0;
+    transform: translateX(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Fade in for error/info banners */
+@keyframes nirmaanFadeIn {
+  from { opacity: 0; transform: scale(0.97); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+/* Error shake — brief horizontal shake on failure */
+@keyframes nirmaanErrorShake {
+  0%, 100% { transform: translateX(0); }
+  20%       { transform: translateX(-6px); }
+  40%       { transform: translateX(6px); }
+  60%       { transform: translateX(-4px); }
+  80%       { transform: translateX(4px); }
+}
+
+/* Success bounce — brief bounce for correct answer feedback */
+@keyframes nirmaanSuccessBounce {
+  0%   { transform: scale(1); }
+  30%  { transform: scale(1.2); }
+  60%  { transform: scale(0.92); }
+  80%  { transform: scale(1.06); }
+  100% { transform: scale(1); }
+}
+
+/* Gentle float — subtle idle animation for icons/illustrations */
+@keyframes nirmaanFloat {
+  0%, 100% { transform: translateY(0px); }
+  50%       { transform: translateY(-6px); }
+}
+
+/* Progress bar fill — smooth left-to-right expansion */
+@keyframes nirmaanProgressFill {
+  from { width: 0%; }
+  to   { width: var(--progress-width, 100%); }
+}
+
+/* Dashboard card entrance — staggered pop */
+@keyframes nirmaanDashCardIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Activity card bounce entrance */
+@keyframes nirmaanActivityCardIn {
+  0%   { opacity: 0; transform: scale(0.85) translateY(12px); }
+  60%  { transform: scale(1.04) translateY(-3px); }
+  100% { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+/* Celebration confetti pop */
+@keyframes nirmaanCelebrate {
+  0%   { transform: scale(0.5) rotate(0deg); opacity: 0; }
+  50%  { transform: scale(1.3) rotate(-5deg); opacity: 1; }
+  75%  { transform: scale(0.95) rotate(3deg); }
+  100% { transform: scale(1) rotate(0deg); opacity: 1; }
+}
+
+/* ── Animation Utility Classes ─────────────────────────────────────────── */
+
+.nirmaan-fade-slide-in {
+  animation: nirmaanFadeSlideIn 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.nirmaan-logo-bounce {
+  animation: nirmaanLogoBounce 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+.nirmaan-card-entrance {
+  animation: nirmaanCardEntrance 0.55s cubic-bezier(0.16, 1, 0.3, 1) 0.1s both;
+}
+
+.nirmaan-field-entrance {
+  animation: nirmaanFieldEntrance 0.4s cubic-bezier(0.16, 1, 0.3, 1) both;
+  opacity: 0;
+}
+
+.nirmaan-fade-in {
+  animation: nirmaanFadeIn 0.3s ease-out both;
+}
+
+.nirmaan-error-shake {
+  animation: nirmaanErrorShake 0.45s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+}
+
+.nirmaan-success-bounce {
+  animation: nirmaanSuccessBounce 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+.nirmaan-float {
+  animation: nirmaanFloat 3s ease-in-out infinite;
+}
+
+.nirmaan-progress-fill {
+  animation: nirmaanProgressFill 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.nirmaan-dash-card-in {
+  animation: nirmaanDashCardIn 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.nirmaan-activity-card-in {
+  animation: nirmaanActivityCardIn 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+.nirmaan-celebrate {
+  animation: nirmaanCelebrate 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+/* ── Interactive Feedback ──────────────────────────────────────────────── */
+
+/* Button press effect — subtle scale down on active */
+.nirmaan-btn-press {
+  transition: transform 0.1s ease, box-shadow 0.1s ease;
+}
+.nirmaan-btn-press:active {
+  transform: scale(0.97);
+}
+
+/* Button hover lift — subtle raise effect */
+.nirmaan-btn-hover {
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.nirmaan-btn-hover:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+/* Card hover lift — for professional dashboard cards */
+.nirmaan-card-hover {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.nirmaan-card-hover:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+}
+
+/* Input focus glow */
+.nirmaan-input-focus {
+  transition: box-shadow 0.2s ease, border-color 0.2s ease;
+}
+.nirmaan-input-focus:focus {
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+}
+
+/* ── Stagger Helpers ───────────────────────────────────────────────────── */
+/* Use inline style="animation-delay: Xs" on sibling elements for staggering */
+
+/* ── Child Activity: Larger Playful Animations ─────────────────────────── */
+/* These are specifically for child-facing UI — more exuberant than dashboards */
+
+.nirmaan-child-card-in {
+  animation: nirmaanActivityCardIn 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+.nirmaan-child-btn-press {
+  transition: transform 0.12s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.nirmaan-child-btn-press:active {
+  transform: scale(0.92);
+}
+
+/* ── Reduced Motion Accessibility ────────────────────────────────────────── */
+/* When user has prefers-reduced-motion, remove bouncing and transforms.
+   Preserve essential feedback (fade, opacity) for usability. */
+
+@media (prefers-reduced-motion: reduce) {
+  /* Entrance animations: collapse to simple fade, no transforms */
+  .nirmaan-fade-slide-in,
+  .nirmaan-card-entrance,
+  .nirmaan-field-entrance,
+  .nirmaan-dash-card-in,
+  .nirmaan-activity-card-in,
+  .nirmaan-child-card-in {
+    animation-name: nirmaanFadeIn;
+    animation-duration: 0.2s;
+  }
+
+  /* Logo bounce: no bounce, just appear */
+  .nirmaan-logo-bounce {
+    animation: nirmaanFadeIn 0.2s ease both;
+  }
+
+  /* Remove infinite float animation */
+  .nirmaan-float {
+    animation: none;
+  }
+
+  /* Remove error shake — keep fade-in feedback */
+  .nirmaan-error-shake {
+    animation: nirmaanFadeIn 0.2s ease both;
+  }
+
+  /* Remove success bounce — keep fade */
+  .nirmaan-success-bounce,
+  .nirmaan-celebrate {
+    animation: nirmaanFadeIn 0.2s ease both;
+  }
+
+  /* Remove button transforms */
+  .nirmaan-btn-press:active,
+  .nirmaan-child-btn-press:active {
+    transform: none;
+  }
+
+  .nirmaan-btn-hover:hover,
+  .nirmaan-card-hover:hover {
+    transform: none;
+    box-shadow: none;
+  }
+
+  /* Shorten all transition durations */
+  * {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}

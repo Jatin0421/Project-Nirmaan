@@ -1,0 +1,116 @@
+{
+  "canonical_entity_checksums": {
+    "activity_sessions_sha256": "81d43f09026c15d2eaecc8ccd4b42b2e73e35a614863a2b34fe97a91820f4dd0",
+    "assessments_sha256": "d0709736838f9b6bd38ca031b2d252451bacfdeb989355f3187d72be4d585adf",
+    "assignment_history_sha256": "8403301edb02ec1ad249a0df97413c262fc277ba19668e49010f1daf9ec72433",
+    "attempts_sha256": "39ca867f395bb13808de31ce65b2520ff586fef0d7da94c477d0adb66be6d397",
+    "audit_logs_sha256": "902a254a2100c24c03e5fd24aa4ff705cd1b595bc4b602bf7e3106401dda28d7",
+    "baseline_assessments_sha256": "584a7147d6935be6adf737f7f5d4c7cda5a90f19bdbb971a1e63abd9cb72972a",
+    "children_sha256": "ecf0feee5853a8d73de002635b402a2dee71c8a2cd51477563c068c828cc3891",
+    "firebase_uid_map_sha256": "d8b1d357aaa0f2cec2344efb74978f515a52f13c3a009471c760b66282692034",
+    "provisioning_ops_sha256": "44720b2e695347a61dd6fc05ae4979ab971b78c8cfa3ab1f50e9dc771ba57816",
+    "recommendations_sha256": "0aaaf695d174e23883ba9c53163f26d0a629403e5d7df1f56541ac44e77c893f",
+    "registered_users_sha256": "2ce8525a0b35d019d60ea519674b5aab2d9042f27230f5caf057686c17380211"
+  },
+  "child_support_categories": {
+    "ADHD": 1,
+    "Amblyopia / Visual-Motor": 1,
+    "Autism Spectrum Disorder": 1,
+    "Down Syndrome": 1,
+    "Dyslexia": 1
+  },
+  "dataset_version": "2B.8.1B.2",
+  "description": "Independent Expected Manifest for Phase 2B.8.1B.2 Synthetic ETL Verification",
+  "entity_relationships": {
+    "catalog_activities": [
+      "math_counting",
+      "math_money",
+      "math_clock",
+      "lit_phonics",
+      "lit_word_match",
+      "motor_trace",
+      "motor_draw",
+      "vm_fish_tap",
+      "mem_cards"
+    ],
+    "children": {
+      "syn_child_01": {
+        "parent": "syn_parent_01",
+        "support": [
+          "Dyslexia",
+          "ADHD"
+        ],
+        "teacher": "syn_teacher_01",
+        "therapist": "syn_therapist_01"
+      },
+      "syn_child_02": {
+        "parent": "syn_parent_01",
+        "support": [
+          "Down Syndrome"
+        ],
+        "teacher": "syn_teacher_01",
+        "therapist": "syn_therapist_01"
+      },
+      "syn_child_03": {
+        "parent": null,
+        "support": [
+          "Autism Spectrum Disorder",
+          "Amblyopia / Visual-Motor"
+        ],
+        "teacher": "syn_teacher_01",
+        "therapist": null
+      }
+    },
+    "registered_users": {
+      "syn_admin_01": "admin",
+      "syn_parent_01": "parent",
+      "syn_teacher_01": "teacher",
+      "syn_therapist_01": "therapist"
+    }
+  },
+  "expected_database_row_counts": {
+    "activities": 9,
+    "activity_sessions": 4,
+    "adaptive_recommendations": 3,
+    "assessments": 2,
+    "assignment_history": 3,
+    "attempts": 4,
+    "audit_logs": 3,
+    "baseline_assessments": 2,
+    "child_assignments": 4,
+    "child_goals": 4,
+    "child_profiles": 3,
+    "child_support_contexts": 5,
+    "firebase_identities": 6,
+    "provisioning_operations": 2,
+    "session_processed_events": 0,
+    "users": 14
+  },
+  "expected_total_application_rows": 68,
+  "intentional_empty_tables": {
+    "session_processed_events": "Intentionally 0 rows in synthetic baseline; event ledger records are dispatched during active session telemetry."
+  },
+  "session_status_breakdown": {
+    "ABANDONED": 1,
+    "COMPLETED": 1,
+    "INTERRUPTED": 1,
+    "IN_PROGRESS": 1
+  },
+  "source_counts": {
+    "activity_sessions": 4,
+    "assessments": 2,
+    "assignment_history": 3,
+    "attempts": 4,
+    "audit_logs": 3,
+    "baseline_assessments": 2,
+    "children": 3,
+    "firebase_uid_mappings": 6,
+    "provisioning_ops": 2,
+    "recommendations": 3,
+    "registered_users": 4
+  },
+  "source_hashes": {
+    "synthetic_store_sha256": "e240aa9f07c3f161fa76743ba5d50007c57e906639882965c12ef86e3503f59d",
+    "synthetic_uid_map_sha256": "45dff1669263cf3342577d1aa42f9b061ac6b176648dd2a35a2757f124e97fe6"
+  }
+}
